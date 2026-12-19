@@ -126,7 +126,7 @@ Full interactive API docs: `http://127.0.0.1:8000/docs`
 ## 👨‍💻 Author
 
 **Utkarsh**
-B.Tech CSE (AI & ML) — Final Year Project
+B.Tech CSE (AI & ML)
 
 ---
 
