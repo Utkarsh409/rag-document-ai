@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAG Document Intelligence 🤖</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>🤖 RAG Document Intelligence</h1>
+            <p class="subtitle">Upload PDFs and ask questions using AI</p>
+        </header>
+
+        <!-- Stats Bar -->
+        <div class="stats-bar" id="statsBar">
+            <div class="stat-item">
+                <span class="stat-label">Documents:</span>
+                <span class="stat-value" id="docCount">0</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">Chunks:</span>
+                <span class="stat-value" id="chunkCount">0</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">Model:</span>
+                <span class="stat-value" id="modelName">Loading...</span>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            
+            <!-- Upload Section -->
+            <div class="card upload-section">
+                <h2>📄 Upload PDF Document</h2>
+                <div class="upload-area" id="uploadArea">
+                    <input type="file" id="fileInput" accept=".pdf" hidden>
+                    <div class="upload-placeholder">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="17 8 12 3 7 8"></polyline>
+                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+                        <p>Click to upload or drag PDF here</p>
+                        <small>Only PDF files are supported</small>
+                    </div>
+                </div>
+                <div id="uploadStatus"></div>
+            </div>
+
+            <!-- Documents List -->
+            <div class="card documents-section">
+                <h2>📚 Uploaded Documents</h2>
+                <div id="documentsList" class="documents-list">
+                    <p class="empty-state">No documents uploaded yet</p>
+                </div>
+            </div>
+
+            <!-- Chat Section -->
+            <div class="card chat-section">
+                <h2>💬 Ask Questions</h2>
+                
+                <div class="chat-messages" id="chatMessages">
+                    <div class="welcome-message">
+                        <h3>👋 Welcome!</h3>
+                        <p>Upload a PDF document above, then ask me anything about it.</p>
+                        <p><strong>Example questions:</strong></p>
+                        <ul>
+                            <li>What is this document about?</li>
+                            <li>Summarize the main points</li>
+                            <li>What are the key findings?</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="chat-input-container">
+                    <input 
+                        type="text" 
+                        id="questionInput" 
+                        placeholder="Ask a question about your documents..."
+                        disabled
+                    >
+                    <button id="askButton" disabled>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <line x1="22" y1="2" x2="11" y2="13"></line>
+                            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <p>Built with FastAPI, Gemini AI, and ChromaDB | B.Tech Final Year Project</p>
+        </footer>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+        <div class="spinner"></div>
+        <p id="loadingText">Processing...</p>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

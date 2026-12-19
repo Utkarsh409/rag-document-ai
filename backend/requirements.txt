@@ -1,0 +1,26 @@
+# Core API Framework
+fastapi==0.111.0
+uvicorn==0.30.1
+python-multipart==0.0.9
+
+# Google Gemini AI
+google-generativeai==0.7.2
+
+# PDF Processing
+pypdf2==3.0.1
+pdfplumber==0.11.0
+
+# Vector Database
+chromadb==0.5.3
+
+# Text Processing & Embeddings
+sentence-transformers==3.0.1
+langchain==0.2.6
+langchain-community==0.2.6
+langchain-google-genai==1.0.7
+
+# Utilities
+python-dotenv==1.0.1
+pydantic==2.7.4
+numpy==1.26.4
+tqdm==4.66.4
